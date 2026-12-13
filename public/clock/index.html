@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clock | Rune Applications</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/clock.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>Home</a>
+  <a class="topbar-logo" href="/" aria-label="Rune Applications home"><img src="/assets/lambda-white.png" alt="Lambda"></a>
+  <span></span>
+</header>
+
+<main class="page">
+  <h1 class="page-title">Clock and Timer</h1>
+  <p class="page-lead">A clock, stopwatch and timer that run entirely in your browser.</p>
+
+  <section class="panel clock-panel">
+    <div id="clock-warning" class="notice warn hidden" role="alert"></div>
+    <div class="clock-face">
+      <div id="clock-time" class="clock-time" aria-live="off">--:--:--</div>
+      <div id="clock-date" class="clock-date"></div>
+      <div id="clock-zone" class="clock-zone muted"></div>
+    </div>
+
+    <div class="zone-controls">
+      <div class="field zone-field">
+        <label for="zone-select">Manually change your timezone for the clock</label>
+        <div class="row zone-row">
+          <select id="zone-select"></select>
+          <button id="zone-mode" class="btn ghost" type="button">Use GMT system</button>
+        </div>
+      </div>
+      <label class="check"><input id="hour-12" type="checkbox"> 12-hour clock</label>
+    </div>
+  </section>
+
+  <div class="timers">
+    <section class="panel">
+      <h2>Stopwatch</h2>
+      <div id="sw-display" class="digits">00:00:00.00</div>
+      <div class="row controls">
+        <button id="sw-toggle" class="btn" type="button">Start</button>
+        <button id="sw-lap" class="btn ghost" type="button" disabled>Lap</button>
+        <button id="sw-reset" class="btn ghost" type="button" disabled>Reset</button>
+      </div>
+      <ol id="sw-laps" class="laps"></ol>
+    </section>
+
+    <section class="panel">
+      <h2>Timer</h2>
+      <div id="tm-display" class="digits">00:05:00</div>
+      <div class="timer-inputs">
+        <label class="field"><span class="label">Hours</span><input id="tm-hours" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
+        <label class="field"><span class="label">Minutes</span><input id="tm-minutes" type="number" min="0" max="59" value="5" inputmode="numeric"></label>
+        <label class="field"><span class="label">Seconds</span><input id="tm-seconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label>
+        <button id="tm-set" class="btn" type="button">Set</button>
+      </div>
+      <div class="row presets">
+        <button class="btn ghost small" type="button" data-preset="60">1 min</button>
+        <button class="btn ghost small" type="button" data-preset="300">5 min</button>
+        <button class="btn ghost small" type="button" data-preset="600">10 min</button>
+        <button class="btn ghost small" type="button" data-preset="1800">30 min</button>
+        <button class="btn ghost small" type="button" data-preset="3600">1 hour</button>
+      </div>
+      <div class="row controls">
+        <button id="tm-toggle" class="btn" type="button">Start</button>
+        <button id="tm-reset" class="btn ghost" type="button">Reset</button>
+      </div>
+      <p id="tm-note" class="muted note"></p>
+    </section>
+  </div>
+</main>
+
+<script src="/assets/tz.js"></script>
+<script src="/assets/clock.js"></script>
+</body>
+</html>

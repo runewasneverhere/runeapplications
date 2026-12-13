@@ -1,0 +1,13 @@
+{
+  "name": "runeapplications",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "runeapplications.com", "custom_domain": true },
+    { "pattern": "www.runeapplications.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

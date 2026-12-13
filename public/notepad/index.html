@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notepad | Rune Applications</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/notepad.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>Home</a>
+  <a class="topbar-logo" href="/" aria-label="Rune Applications home"><img src="/assets/lambda-white.png" alt="Lambda"></a>
+  <span></span>
+</header>
+
+<main class="page">
+  <h1 class="page-title">Online Notepad</h1>
+  <p class="page-lead">Write anything. Your notes are saved in this browser and never leave your device.</p>
+
+  <section id="notepad" class="panel notepad">
+    <div class="notepad-bar">
+      <span id="note-status" class="muted">Saved</span>
+      <span class="spacer"></span>
+      <span id="note-count" class="muted">0 words, 0 characters</span>
+      <button id="note-download" class="btn ghost small" type="button">Download .txt</button>
+      <button id="note-clear" class="btn ghost small" type="button">Clear</button>
+      <button id="note-fullscreen" class="btn small" type="button">Fullscreen</button>
+    </div>
+    <div id="note-warning" class="notice warn hidden" role="alert"></div>
+    <textarea id="note-text" spellcheck="true" placeholder="Start typing..." aria-label="Notepad"></textarea>
+  </section>
+</main>
+
+<script src="/assets/notepad.js"></script>
+</body>
+</html>

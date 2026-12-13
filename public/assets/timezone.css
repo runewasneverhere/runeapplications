@@ -1,0 +1,124 @@
+.when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.when-field {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.when-field input {
+    width: 100%;
+}
+
+.check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--red);
+}
+
+#tz-warning {
+    margin-bottom: 18px;
+}
+
+.zones {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+
+.zone-card {
+    min-width: 0;
+    padding: 20px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.zone-row {
+    flex-wrap: nowrap;
+}
+
+.zone-row select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.zone-row .btn {
+    flex: none;
+    white-space: nowrap;
+}
+
+.big-time {
+    margin-top: 18px;
+    color: var(--red-deep);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.big-date {
+    margin-top: 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.swap {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.diff {
+    margin: 22px 0 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+@media (max-width: 860px) {
+    .zones {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .swap {
+        justify-self: center;
+    }
+
+    .zone-row {
+        flex-wrap: wrap;
+    }
+
+    .zone-row select {
+        flex-basis: 200px;
+    }
+}
+
+@media (max-width: 520px) {
+    .zone-card {
+        padding: 16px;
+    }
+
+    .when .btn {
+        flex: 1 1 100%;
+    }
+
+    .zone-row .btn {
+        width: 100%;
+    }
+}

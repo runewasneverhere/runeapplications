@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Zone Converter | Rune Applications</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/timezone.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>Home</a>
+  <a class="topbar-logo" href="/" aria-label="Rune Applications home"><img src="/assets/lambda-white.png" alt="Lambda"></a>
+  <span></span>
+</header>
+
+<main class="page">
+  <h1 class="page-title">Time Zone Converter</h1>
+  <p class="page-lead">Convert any time between time zones. Everything is calculated in your browser.</p>
+
+  <section class="panel">
+    <div id="tz-warning" class="notice warn hidden" role="alert"></div>
+
+    <div class="when">
+      <label class="field when-field" for="tz-moment">
+        <span class="label">Date and time to convert</span>
+        <input id="tz-moment" type="datetime-local" step="1">
+      </label>
+      <button id="tz-now" class="btn ghost" type="button">Use current time</button>
+      <label class="check"><input id="tz-hour12" type="checkbox"> 12-hour clock</label>
+    </div>
+
+    <div class="zones">
+      <div class="zone-card">
+        <div class="field">
+          <label for="tz-from">From</label>
+          <div class="row zone-row">
+            <select id="tz-from"></select>
+            <button id="tz-from-mode" class="btn ghost small" type="button">Use GMT system</button>
+          </div>
+        </div>
+        <div id="tz-from-time" class="big-time">--:--</div>
+        <div id="tz-from-date" class="big-date"></div>
+        <div id="tz-from-zone" class="muted"></div>
+      </div>
+
+      <button id="tz-swap" class="btn ghost swap" type="button" aria-label="Swap zones">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v14"></path><path d="M3 14l4 4 4-4"></path><path d="M17 20V6"></path><path d="M13 10l4-4 4 4"></path></svg>
+      </button>
+
+      <div class="zone-card">
+        <div class="field">
+          <label for="tz-to">To</label>
+          <div class="row zone-row">
+            <select id="tz-to"></select>
+            <button id="tz-to-mode" class="btn ghost small" type="button">Use GMT system</button>
+          </div>
+        </div>
+        <div id="tz-to-time" class="big-time">--:--</div>
+        <div id="tz-to-date" class="big-date"></div>
+        <div id="tz-to-zone" class="muted"></div>
+      </div>
+    </div>
+
+    <p id="tz-diff" class="diff"></p>
+  </section>
+</main>
+
+<script src="/assets/tz.js"></script>
+<script src="/assets/timezone.js"></script>
+</body>
+</html>

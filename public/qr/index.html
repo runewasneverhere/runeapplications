@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator | Rune Applications</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/qr.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>Home</a>
+  <a class="topbar-logo" href="/" aria-label="Rune Applications home"><img src="/assets/lambda-white.png" alt="Lambda"></a>
+  <span></span>
+</header>
+
+<main class="page">
+  <h1 class="page-title">QR Code Generator</h1>
+  <p class="page-lead">Turn a link into a QR code. The code is drawn in your browser, nothing is sent anywhere.</p>
+
+  <section class="panel qr-panel">
+    <form id="qr-form" class="qr-form" novalidate>
+      <div class="field">
+        <label for="qr-input">URL</label>
+        <input id="qr-input" type="text" inputmode="url" autocomplete="off" placeholder="https://example.com" spellcheck="false">
+      </div>
+      <div class="qr-options">
+        <div class="field">
+          <label for="qr-level">Error correction</label>
+          <select id="qr-level">
+            <option value="L">Low (7%)</option>
+            <option value="M" selected>Medium (15%)</option>
+            <option value="Q">Quartile (25%)</option>
+            <option value="H">High (30%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qr-size">Image size</label>
+          <select id="qr-size">
+            <option value="256">256 px</option>
+            <option value="512" selected>512 px</option>
+            <option value="1024">1024 px</option>
+            <option value="2048">2048 px</option>
+          </select>
+        </div>
+        <button id="qr-confirm" class="btn" type="submit">Confirm</button>
+      </div>
+    </form>
+
+    <div id="qr-message" class="notice bad hidden" role="alert"></div>
+
+    <div id="qr-result" class="qr-result hidden">
+      <canvas id="qr-canvas" aria-label="Generated QR code"></canvas>
+      <div class="row qr-actions">
+        <button id="qr-copy" class="btn" type="button">Copy image</button>
+        <button id="qr-save" class="btn ghost" type="button">Save image</button>
+      </div>
+      <p id="qr-status" class="muted qr-status" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/vendor/qrcode.js"></script>
+<script src="/assets/qr.js"></script>
+</body>
+</html>

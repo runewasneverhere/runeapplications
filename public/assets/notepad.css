@@ -1,0 +1,54 @@
+.notepad {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.notepad-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.notepad-bar .spacer {
+    flex: 1;
+}
+
+#note-text {
+    width: 100%;
+    height: min(62vh, 620px);
+    min-height: 320px;
+    resize: vertical;
+    padding: 18px 20px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.notepad:fullscreen {
+    width: 100%;
+    height: 100%;
+    padding: 22px;
+    border-radius: 0;
+    background: #ffffff;
+}
+
+.notepad:fullscreen #note-text {
+    flex: 1;
+    height: auto;
+    resize: none;
+}
+
+.notepad.expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    padding: 22px;
+    border-radius: 0;
+}
+
+.notepad.expanded #note-text {
+    flex: 1;
+    height: auto;
+    resize: none;
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Editor | Rune Applications</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/audio.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>Home</a>
+  <a class="topbar-logo" href="/" aria-label="Rune Applications home"><img src="/assets/lambda-white.png" alt="Lambda"></a>
+  <span></span>
+</header>
+<main class="page audio-page">
+  <h1 class="page-title">Audio Editor</h1>
+  <p class="page-lead">Edit, layer and mix audio right in your browser. Your files never leave your device.</p>
+
+  <div id="notices" class="audio-notices" aria-live="polite"></div>
+
+  <section id="drop-zone" class="panel audio-drop">
+    <div class="drop-art" data-icon="drop"></div>
+    <h2>Drop audio files here</h2>
+    <p class="muted">MP3, WAV, OGG, Opus, FLAC, AAC, M4A, AIFF, WMA, AMR, AC3, MKA, and the sound from MP4, MOV and MKV videos.</p>
+    <button id="drop-add" class="btn" type="button">Add audio file</button>
+    <p class="muted drop-note">Your audio stays in this tab and is gone when you close it. Nothing is uploaded.</p>
+  </section>
+
+  <section id="editor" class="audio-editor hidden">
+    <div class="panel audio-card audio-toolbar" role="toolbar" aria-label="Edit tools">
+      <div class="tool-group">
+        <button class="tool-btn primary" type="button" data-action="add-file" data-icon="fileAdd" data-label="Add audio file" title="Add one or more audio files as new tracks"></button>
+        <button class="tool-btn" type="button" data-action="add-track" data-icon="trackAdd" data-label="Empty track" title="Add an empty track"></button>
+        <button class="tool-btn" type="button" data-action="reset" data-icon="reset" data-label="New project" title="Remove everything and start again"></button>
+      </div>
+      <div class="tool-group">
+        <button class="tool-btn" type="button" data-action="undo" data-icon="undo" data-label="Undo" title="Undo (Ctrl+Z)"></button>
+        <button class="tool-btn" type="button" data-action="redo" data-icon="redo" data-label="Redo" title="Redo (Ctrl+Y)"></button>
+      </div>
+      <div class="tool-group">
+        <button class="tool-btn" type="button" data-action="cut" data-icon="cut" data-label="Cut" title="Cut (Ctrl+X)"></button>
+        <button class="tool-btn" type="button" data-action="copy" data-icon="copy" data-label="Copy" title="Copy (Ctrl+C)"></button>
+        <button class="tool-btn" type="button" data-action="paste" data-icon="paste" data-label="Paste" title="Paste at the playhead (Ctrl+V)"></button>
+        <button class="tool-btn" type="button" data-action="delete" data-icon="trash" data-label="Delete" title="Delete (Delete). Shift+Delete also closes the gap"></button>
+        <button class="tool-btn" type="button" data-action="delete-close" data-icon="trash" data-label="Ripple delete" title="Delete the selection and pull later audio back (Shift+Delete)"></button>
+      </div>
+      <div class="tool-group">
+        <button class="tool-btn" type="button" data-action="split" data-icon="split" data-label="Split" title="Split at the playhead (S)"></button>
+        <button class="tool-btn" type="button" data-action="duplicate" data-icon="duplicate" data-label="Duplicate" title="Duplicate the selected clips (Ctrl+D)"></button>
+        <button class="tool-btn" type="button" data-action="trim" data-icon="trim" data-label="Trim to selection" title="Keep only the selected time range"></button>
+        <button class="tool-btn" type="button" data-action="select-all" data-icon="selectAll" data-label="Select all" title="Select all (Ctrl+A)"></button>
+      </div>
+      <div class="tool-group push">
+        <button class="tool-btn export" type="button" data-action="export" data-icon="export" data-label="Export" title="Export the mix"></button>
+      </div>
+    </div>
+
+    <div class="panel audio-card audio-stage">
+      <div class="transport">
+        <div class="transport-buttons">
+          <button class="round-btn" type="button" data-action="to-start" data-icon="skipStart" title="Go to start (Home)" aria-label="Go to start"></button>
+          <button class="round-btn play" id="play-button" type="button" data-action="play" data-icon="play" title="Play or pause (Space)" aria-label="Play"></button>
+          <button class="round-btn" type="button" data-action="stop" data-icon="stop" title="Stop" aria-label="Stop"></button>
+          <button class="round-btn" type="button" data-action="to-end" data-icon="skipEnd" title="Go to end (End)" aria-label="Go to end"></button>
+          <button class="round-btn" type="button" data-action="play-selection" data-icon="selection" title="Play the selected time range (Shift+Space)" aria-label="Play selection"></button>
+          <button class="round-btn toggle" id="loop-button" type="button" data-action="loop" data-icon="loop" title="Loop the selection (or the whole project)" aria-label="Loop" aria-pressed="false"></button>
+        </div>
+        <div class="readout" aria-live="off">
+          <span id="time-readout" class="readout-time">0:00.000</span>
+          <span id="time-total" class="readout-total">/ 0:00.000</span>
+          <span id="selection-readout" class="readout-selection"></span>
+        </div>
+        <div class="master">
+          <span class="master-label" data-icon="speaker" title="Master volume"></span>
+          <input id="master-volume" type="range" min="0" max="150" step="1" value="100" aria-label="Master volume">
+          <span id="master-value" class="master-value">100%</span>
+          <canvas id="meter" class="meter" width="140" height="26" aria-label="Output level meter"></canvas>
+        </div>
+      </div>
+      <div class="view-controls">
+        <button class="tool-btn small" type="button" data-action="zoom-out" data-icon="zoomOut" data-label="Zoom out" title="Zoom out (-)"></button>
+        <button class="tool-btn small" type="button" data-action="zoom-in" data-icon="zoomIn" data-label="Zoom in" title="Zoom in (+)"></button>
+        <button class="tool-btn small" type="button" data-action="zoom-fit" data-icon="fit" data-label="Fit all" title="Zoom to fit the whole project (F)"></button>
+        <button class="tool-btn small" type="button" data-action="zoom-selection" data-icon="zoomSelection" data-label="Zoom to selection" title="Zoom to the selected range"></button>
+        <label class="check"><input id="snap-toggle" type="checkbox" checked> Snap</label>
+        <label class="check"><input id="follow-toggle" type="checkbox" checked> Follow playhead</label>
+        <label class="check">Track height
+          <select id="height-select" aria-label="Track height">
+            <option value="132">Normal</option>
+            <option value="190">Tall</option>
+            <option value="260">Extra tall</option>
+          </select>
+        </label>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-heads" id="tl-heads">
+          <div class="tl-corner">Tracks</div>
+          <div class="tl-heads-inner" id="tl-heads-inner"></div>
+        </div>
+        <div class="tl-scroll" id="tl-scroll">
+          <div class="tl-stage" id="tl-stage">
+            <canvas id="tl-base"></canvas>
+            <canvas id="tl-overlay"></canvas>
+          </div>
+          <div class="tl-sizer" id="tl-sizer"></div>
+        </div>
+      </div>
+      <p class="muted stage-hint">Drag a clip's top bar to move it. Drag its edges to trim, the white squares to fade, and drag on the waveform to select a range. Ctrl + mouse wheel zooms.</p>
+    </div>
+
+    <div class="audio-lower">
+      <section class="panel audio-card effects-card">
+        <h2>Effects</h2>
+        <p class="muted">Applied to the selected clips, or to the dragged time range. Every effect can be undone.</p>
+        <div id="effects-list" class="effects-list"></div>
+      </section>
+      <div class="lower-stack">
+        <section class="panel audio-card">
+          <h2>Selection</h2>
+          <div id="inspector" class="inspector"></div>
+        </section>
+        <section class="panel audio-card">
+          <h2>Generate</h2>
+          <div class="row">
+            <button class="btn small ghost" type="button" data-action="generate-tone" data-icon="tone" data-label="Tone or noise"></button>
+            <button class="btn small ghost" type="button" data-action="generate-silence" data-icon="silence" data-label="Silence"></button>
+          </div>
+          <h2 class="shortcut-title">Shortcuts</h2>
+          <ul class="shortcuts">
+            <li><kbd>Space</kbd> play / pause</li>
+            <li><kbd>Shift</kbd>+<kbd>Space</kbd> play selection</li>
+            <li><kbd>S</kbd> split</li>
+            <li><kbd>Delete</kbd> delete (<kbd>Shift</kbd> closes gap)</li>
+            <li><kbd>Ctrl</kbd>+<kbd>C</kbd> <kbd>X</kbd> <kbd>V</kbd> copy, cut, paste</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd> undo / redo</li>
+            <li><kbd>Ctrl</kbd>+<kbd>D</kbd> duplicate, <kbd>Ctrl</kbd>+<kbd>A</kbd> select all</li>
+            <li><kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>F</kbd> fit</li>
+            <li><kbd>Home</kbd> <kbd>End</kbd> jump to start / end</li>
+            <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> nudge clip 10 ms (<kbd>Shift</kbd> 100 ms)</li>
+            <li><kbd>L</kbd> loop on / off</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <p class="muted privacy-note">Your audio stays in this tab and is gone when you close it. Nothing is uploaded, ever.</p>
+  </section>
+</main>
+<div id="drop-veil" class="drop-veil hidden"><div class="drop-veil-box"><div data-icon="drop"></div><strong>Drop to add audio</strong></div></div>
+<input id="file-input" type="file" multiple hidden accept="audio/*,video/*,.mp3,.wav,.ogg,.oga,.opus,.flac,.aac,.m4a,.weba,.webm,.aiff,.aif,.aifc,.wma,.amr,.ac3,.mka,.caf,.au,.ape,.mp4,.mov,.mkv,.m4v,.avi,.3gp,.ts,.wv,.mp2,.dts,.spx">
+<script src="/assets/ffmpeg-loader.js"></script>
+<script src="/assets/audio-util.js"></script>
+<script src="/assets/audio-icons.js"></script>
+<script src="/assets/audio-buffers.js"></script>
+<script src="/assets/audio-store.js"></script>
+<script src="/assets/audio-peaks.js"></script>
+<script src="/assets/audio-mix.js"></script>
+<script src="/assets/audio-engine.js"></script>
+<script src="/assets/audio-edit.js"></script>
+<script src="/assets/audio-effects.js"></script>
+<script src="/assets/audio-process.js"></script>
+<script src="/assets/audio-decode.js"></script>
+<script src="/assets/audio-render.js"></script>
+<script src="/assets/audio-zip.js"></script>
+<script src="/assets/audio-encode.js"></script>
+<script src="/assets/audio-dialog.js"></script>
+<script src="/assets/audio-track-heads.js"></script>
+<script src="/assets/audio-timeline.js"></script>
+<script src="/assets/audio-transport.js"></script>
+<script src="/assets/audio-panels.js"></script>
+<script src="/assets/audio-export-ui.js"></script>
+<script src="/assets/audio-shortcuts.js"></script>
+<script src="/assets/audio-app.js"></script>
+</body>
+</html>

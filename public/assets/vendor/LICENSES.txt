@@ -1,0 +1,21 @@
+Rune Applications bundles the following third-party libraries. They are served from this site and run in your browser. They are not loaded from any other host.
+
+ffmpeg.wasm wrapper (@ffmpeg/ffmpeg 0.12.15) - MIT
+    https://github.com/ffmpegwasm/ffmpeg.wasm
+
+ffmpeg.wasm core (@ffmpeg/core 0.12.10) - GPL-2.0-or-later
+    FFmpeg compiled to WebAssembly with libx264, libx265, libvpx, libmp3lame, libopus, libvorbis and others.
+    Source code and build scripts: https://github.com/ffmpegwasm/ffmpeg.wasm and https://ffmpeg.org
+    The engine is split into core-*.bin files so it fits the 25 MiB per-file hosting limit. They are joined in the browser.
+
+lamejs 1.2.1 - LGPL-3.0
+    https://github.com/zhuker/lamejs
+
+qrcode-generator 2.0.4 - MIT
+    https://github.com/kazuhikoarase/qrcode-generator
+
+three.js 0.187.0 - MIT
+    https://github.com/mrdoob/three.js
+
+fflate 0.8.4 - MIT
+    https://github.com/101arrowz/fflate

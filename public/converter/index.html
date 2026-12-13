@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File Converter | Rune Applications</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/converter.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>Home</a>
+  <a class="topbar-logo" href="/" aria-label="Rune Applications home"><img src="/assets/lambda-white.png" alt="Lambda"></a>
+  <span></span>
+</header>
+<main class="page">
+  <h1 class="page-title">File Converter</h1>
+  <p class="page-lead">Convert images, video, audio and 3D models right in your browser. Your files never leave your device, nothing is uploaded.</p>
+
+  <section class="panel" id="addPanel">
+    <h2>1. Add your file</h2>
+    <div class="dropzone" id="dropzone">
+      <input class="hidden" type="file" id="fileInput">
+      <button class="btn" id="addButton" type="button">Add your file</button>
+      <p class="muted dropzone-text">or drag and drop it here</p>
+    </div>
+    <dl class="file-info hidden" id="fileInfo">
+      <div><dt>Name</dt><dd id="infoName"></dd></div>
+      <div><dt>Size</dt><dd id="infoSize"></dd></div>
+      <div><dt>Detected type</dt><dd id="infoType"></dd></div>
+    </dl>
+  </section>
+
+  <section class="panel hidden" id="settingsPanel">
+    <h2>2. Choose the new format</h2>
+    <div class="settings-grid">
+      <div class="field">
+        <label for="targetSelect">Convert to</label>
+        <select id="targetSelect"></select>
+      </div>
+      <div class="field hidden" id="imageQualityField">
+        <label for="imageQualityRange">Quality: <span id="imageQualityValue">85</span>%</label>
+        <input type="range" id="imageQualityRange" min="1" max="100" value="85">
+      </div>
+      <div class="field hidden" id="maxSideField">
+        <label for="maxSideInput">Longest side (pixels)</label>
+        <input type="number" id="maxSideInput" min="1" max="16384" placeholder="Keep original size">
+      </div>
+      <div class="field hidden" id="videoQualityField">
+        <label for="videoQualitySelect">Quality</label>
+        <select id="videoQualitySelect">
+          <option value="high">High (larger file)</option>
+          <option value="balanced" selected>Balanced</option>
+          <option value="small">Small file</option>
+        </select>
+      </div>
+      <div class="field hidden" id="heightField">
+        <label for="heightSelect">Resolution</label>
+        <select id="heightSelect">
+          <option value="0" selected>Keep original</option>
+          <option value="1080">Up to 1080p</option>
+          <option value="720">Up to 720p</option>
+          <option value="480">Up to 480p</option>
+          <option value="360">Up to 360p</option>
+        </select>
+      </div>
+      <div class="field hidden" id="gifHeightField">
+        <label for="gifHeightSelect">GIF height</label>
+        <select id="gifHeightSelect">
+          <option value="0">Keep original</option>
+          <option value="720">Up to 720 px</option>
+          <option value="480" selected>Up to 480 px</option>
+          <option value="360">Up to 360 px</option>
+          <option value="240">Up to 240 px</option>
+        </select>
+      </div>
+      <div class="field hidden" id="gifFpsField">
+        <label for="gifFpsSelect">GIF frame rate</label>
+        <select id="gifFpsSelect">
+          <option value="8">8 frames per second</option>
+          <option value="12" selected>12 frames per second</option>
+          <option value="15">15 frames per second</option>
+          <option value="24">24 frames per second</option>
+        </select>
+      </div>
+      <div class="field hidden" id="audioBitrateField">
+        <label for="audioBitrateSelect">Audio bitrate</label>
+        <select id="audioBitrateSelect">
+          <option value="96">96 kbps</option>
+          <option value="128">128 kbps</option>
+          <option value="192" selected>192 kbps</option>
+          <option value="256">256 kbps</option>
+          <option value="320">320 kbps</option>
+        </select>
+      </div>
+    </div>
+    <p class="muted hint hidden" id="hint"></p>
+    <div class="notice bad hidden" id="errorNotice" role="alert"></div>
+    <div class="notice bad hidden" id="problemNotice" role="alert"></div>
+    <div class="override-row hidden" id="overrideRow">
+      <button class="btn ghost" id="overrideButton" type="button">I know what I'm doing!</button>
+    </div>
+    <div class="actions">
+      <button class="btn" id="convertButton" type="button">Convert</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="progressPanel">
+    <h2>Converting</h2>
+    <p id="statusText" class="status-text">Starting...</p>
+    <div class="progress-track" id="progressTrack"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="muted hint hidden" id="engineNote">The conversion engine (about 32 MB) is downloaded from this site only once. Your browser keeps it for next time.</p>
+    <div class="actions">
+      <button class="btn ghost" id="cancelButton" type="button">Cancel</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="resultPanel">
+    <h2>3. Your file is ready</h2>
+    <div class="notice good" id="resultNotice"></div>
+    <dl class="file-info">
+      <div><dt>New file</dt><dd id="resultName"></dd></div>
+      <div><dt>Size</dt><dd id="resultSize"></dd></div>
+    </dl>
+    <div class="actions result-actions">
+      <a class="btn" id="downloadLink" href="#">Download</a>
+      <button class="btn ghost" id="againButton" type="button">Convert to another format</button>
+      <button class="btn ghost" id="newFileButton" type="button">Choose another file</button>
+    </div>
+  </section>
+</main>
+<script src="/assets/ffmpeg-loader.js"></script>
+<script src="/assets/converter-util.js"></script>
+<script src="/assets/converter-formats.js"></script>
+<script src="/assets/converter-detect.js"></script>
+<script src="/assets/converter-rules.js"></script>
+<script src="/assets/converter-engine.js"></script>
+<script src="/assets/converter-raster.js"></script>
+<script src="/assets/converter-image.js"></script>
+<script src="/assets/converter-audio.js"></script>
+<script src="/assets/converter-args.js"></script>
+<script src="/assets/converter-model.js"></script>
+<script src="/assets/converter-pipeline.js"></script>
+<script src="/assets/converter-ui.js"></script>
+<script src="/assets/converter.js"></script>
+</body>
+</html>

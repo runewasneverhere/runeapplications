@@ -1,0 +1,57 @@
+.qr-panel {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.qr-form {
+    display: grid;
+    gap: 16px;
+}
+
+.qr-form input[type='text'] {
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.qr-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.qr-options .btn {
+    margin-left: auto;
+    padding: 11px 34px;
+}
+
+#qr-message {
+    margin-top: 18px;
+}
+
+.qr-result {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+}
+
+#qr-canvas {
+    width: min(100%, 340px);
+    height: auto;
+    image-rendering: pixelated;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.qr-actions {
+    justify-content: center;
+}
+
+.qr-status {
+    min-height: 1.3em;
+    margin: 0;
+    font-size: 0.95rem;
+}
