@@ -30,7 +30,7 @@
     height: 100%;
     padding: 22px;
     border-radius: 0;
-    background: #ffffff;
+    background: var(--panel);
 }
 
 .notepad:fullscreen #note-text {

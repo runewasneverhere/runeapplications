@@ -4,7 +4,7 @@
 }
 
 .clock-time {
-    color: var(--red-deep);
+    color: var(--ink);
     font-size: clamp(3rem, 12vw, 7rem);
     font-weight: 700;
     line-height: 1.05;
@@ -71,7 +71,7 @@
 .check input {
     width: 18px;
     height: 18px;
-    accent-color: var(--red);
+    accent-color: #ffffff;
 }
 
 .timers {
@@ -88,7 +88,7 @@
 
 .digits {
     margin: 4px 0 18px;
-    color: var(--red-deep);
+    color: var(--ink);
     font-size: clamp(2.2rem, 5.4vw, 3.4rem);
     font-weight: 700;
     text-align: center;
@@ -96,7 +96,7 @@
 }
 
 .digits.done {
-    color: var(--red);
+    color: #ffffff;
     animation: blink 0.8s steps(2) infinite;
 }
 

@@ -27,7 +27,7 @@
 .check input {
     width: 18px;
     height: 18px;
-    accent-color: var(--red);
+    accent-color: #ffffff;
 }
 
 #tz-warning {
@@ -65,7 +65,7 @@
 
 .big-time {
     margin-top: 18px;
-    color: var(--red-deep);
+    color: var(--ink);
     font-size: clamp(2.2rem, 5vw, 3.4rem);
     font-weight: 700;
     font-variant-numeric: tabular-nums;

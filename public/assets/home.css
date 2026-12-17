@@ -46,31 +46,33 @@
     justify-content: center;
     min-height: 74px;
     padding: 16px 20px;
-    color: var(--red-deep);
+    color: var(--ink);
     font-size: 1.35rem;
     font-weight: 700;
     text-decoration: none;
-    background: #ffffff;
-    border: 2px solid #ffffff;
+    background: var(--panel);
+    border: 2px solid rgba(255, 255, 255, 0.55);
     border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(110, 10, 22, 0.28);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+    box-shadow: 0 8px 24px rgba(50, 0, 8, 0.35);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .tool-btn:hover {
-    color: #ffffff;
-    background: var(--red-deep);
+    color: var(--red-deep);
+    background: #ffffff;
+    border-color: #ffffff;
     transform: translateY(-3px);
-    box-shadow: 0 14px 30px rgba(110, 10, 22, 0.38);
+    box-shadow: 0 14px 30px rgba(50, 0, 8, 0.45);
 }
 
 .more {
     max-width: 920px;
     margin: 36px 0 0;
-    color: var(--red-dark);
+    color: #ffffff;
     font-size: 1.35rem;
     font-weight: 700;
     line-height: 1.4;
+    text-shadow: 0 2px 10px rgba(80, 0, 10, 0.4);
 }
 
 .purpose {
@@ -83,9 +85,10 @@
     width: min(860px, 100%);
     padding: 44px 46px;
     color: #ffffff;
-    background: var(--red);
+    background: var(--panel);
+    border: 1px solid var(--line);
     border-radius: 22px;
-    box-shadow: 0 18px 46px rgba(110, 10, 22, 0.35);
+    box-shadow: 0 18px 46px rgba(50, 0, 8, 0.45);
 }
 
 .purpose-card h2 {

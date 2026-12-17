@@ -53,7 +53,7 @@
     const context = meterContext;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
-    context.fillStyle = '#2b181d';
+    context.fillStyle = '#2c060c';
     context.fillRect(0, 0, width, height);
     const barHeight = (height - 6) / 2;
     for (let channel = 0; channel < 2; channel++) {

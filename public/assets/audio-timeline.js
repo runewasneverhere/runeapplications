@@ -15,15 +15,15 @@
   const STEPS = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
 
   const colors = {
-    lane: '#1b1215',
-    laneAlt: '#201519',
-    laneSelected: '#2a1a1f',
-    border: '#3b262c',
-    ruler: '#2b181d',
-    rulerText: '#ecd7da',
-    rulerTick: '#8f6a71',
-    playhead: '#ff5468',
-    empty: '#a98a90'
+    lane: '#3a0a12',
+    laneAlt: '#410c15',
+    laneSelected: '#51101b',
+    border: '#5e1523',
+    ruler: '#2c060c',
+    rulerText: '#ffe3e6',
+    rulerTick: '#c98a93',
+    playhead: '#ffffff',
+    empty: '#d9a3ab'
   };
 
   let scroll = null;
@@ -310,7 +310,7 @@
     if (selection && selection.end > selection.start) {
       const x0 = timeToX(selection.start);
       const x1 = timeToX(selection.end);
-      context.fillStyle = 'rgba(255,84,104,0.45)';
+      context.fillStyle = 'rgba(255,255,255,0.35)';
       context.fillRect(x0, 2, Math.max(1, x1 - x0), RULER_HEIGHT - 4);
       context.fillStyle = 'rgba(255,255,255,0.16)';
       for (const row of targetRows()) {

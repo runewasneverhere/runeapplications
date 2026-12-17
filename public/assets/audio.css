@@ -37,7 +37,7 @@
 
 .notice-close:hover {
     opacity: 1;
-    background: rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.15);
 }
 
 .ico {
@@ -77,8 +77,8 @@
     width: 84px;
     height: 84px;
     margin-bottom: 6px;
-    color: var(--red);
-    background: var(--soft);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
     border-radius: 50%;
 }
 
@@ -146,10 +146,10 @@
     align-items: center;
     gap: 7px;
     padding: 8px 12px;
-    color: var(--red-deep);
+    color: var(--ink);
     font-size: 0.9rem;
     font-weight: 700;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
     border: 2px solid var(--line);
     border-radius: 10px;
     cursor: pointer;
@@ -157,8 +157,8 @@
 }
 
 .tool-btn:hover:not(:disabled) {
-    background: var(--soft);
-    border-color: var(--red);
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #ffffff;
 }
 
 .tool-btn:disabled {
@@ -168,15 +168,15 @@
 
 .tool-btn.primary,
 .tool-btn.export {
-    color: #ffffff;
-    background: var(--red);
-    border-color: var(--red);
+    color: var(--red-deep);
+    background: #ffffff;
+    border-color: #ffffff;
 }
 
 .tool-btn.primary:hover:not(:disabled),
 .tool-btn.export:hover:not(:disabled) {
-    background: var(--red-deep);
-    border-color: var(--red-deep);
+    background: #ffe3e6;
+    border-color: #ffe3e6;
 }
 
 .tool-btn.small {
@@ -209,8 +209,8 @@
     width: 40px;
     height: 40px;
     padding: 0;
-    color: var(--red-deep);
-    background: #ffffff;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.1);
     border: 2px solid var(--line);
     border-radius: 50%;
     cursor: pointer;
@@ -218,21 +218,21 @@
 }
 
 .round-btn:hover {
-    border-color: var(--red);
-    background: var(--soft);
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.2);
 }
 
 .round-btn.play {
     width: 50px;
     height: 50px;
-    color: #ffffff;
-    background: var(--red);
-    border-color: var(--red);
+    color: var(--red-deep);
+    background: #ffffff;
+    border-color: #ffffff;
 }
 
 .round-btn.play:hover {
-    background: var(--red-deep);
-    border-color: var(--red-deep);
+    background: #ffe3e6;
+    border-color: #ffe3e6;
 }
 
 .round-btn.play .ico {
@@ -241,9 +241,9 @@
 }
 
 .round-btn.toggle.on {
-    color: #ffffff;
-    background: var(--red);
-    border-color: var(--red);
+    color: var(--red-deep);
+    background: #ffffff;
+    border-color: #ffffff;
 }
 
 .readout {
@@ -258,7 +258,7 @@
 .readout-time {
     font-size: 1.9rem;
     font-weight: 700;
-    color: var(--red-deep);
+    color: var(--ink);
 }
 
 .readout-total {
@@ -284,7 +284,7 @@
 .master-label {
     display: grid;
     place-items: center;
-    color: var(--red-deep);
+    color: var(--ink);
 }
 
 .master input[type='range'] {
@@ -305,7 +305,7 @@
 }
 
 input[type='range'] {
-    accent-color: var(--red);
+    accent-color: #ffffff;
 }
 
 .view-controls {
@@ -335,8 +335,8 @@ input[type='range'] {
 .timeline {
     display: flex;
     overflow: hidden;
-    background: #1b1215;
-    border: 1px solid #3b262c;
+    background: #3a0a12;
+    border: 1px solid #5e1523;
     border-radius: 12px;
 }
 
@@ -344,20 +344,20 @@ input[type='range'] {
     flex: none;
     width: 236px;
     overflow: hidden;
-    background: var(--soft);
-    border-right: 1px solid #3b262c;
+    background: var(--field);
+    border-right: 1px solid #5e1523;
 }
 
 .tl-corner {
     height: 30px;
     padding: 0 12px;
-    color: var(--red-deep);
+    color: var(--ink);
     font-size: 0.78rem;
     font-weight: 700;
     line-height: 30px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    background: #f3e3e5;
+    background: #44080f;
     border-bottom: 1px solid var(--line);
 }
 
@@ -372,14 +372,14 @@ input[type='range'] {
     gap: 5px;
     padding: 6px 8px 6px 9px;
     overflow: hidden;
-    background: #ffffff;
+    background: #680c19;
     border-bottom: 1px solid var(--line);
     border-left: 5px solid var(--track-color, var(--red));
     cursor: default;
 }
 
 .track-head.selected {
-    background: #fff1f3;
+    background: #8a1022;
 }
 
 .th-row {
@@ -406,10 +406,10 @@ input[type='range'] {
     width: 26px;
     height: 26px;
     padding: 0;
-    color: var(--red-deep);
+    color: var(--ink);
     font-size: 0.8rem;
     font-weight: 700;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
     border: 1px solid var(--line);
     border-radius: 7px;
     cursor: pointer;
@@ -422,17 +422,18 @@ input[type='range'] {
 
 .icon-btn:hover,
 .mini-btn:hover {
-    border-color: var(--red);
-    background: var(--soft);
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.2);
 }
 
 .mini-btn.on {
-    color: #ffffff;
-    background: var(--red);
-    border-color: var(--red);
+    color: var(--red-deep);
+    background: #ffffff;
+    border-color: #ffffff;
 }
 
 .mini-btn.th-solo.on {
+    color: #ffffff;
     background: #b27200;
     border-color: #b27200;
 }
@@ -538,10 +539,10 @@ input[type='range'] {
 
 .chip {
     padding: 6px 11px;
-    color: var(--red-deep);
+    color: var(--ink);
     font-size: 0.86rem;
     font-weight: 700;
-    background: var(--soft);
+    background: rgba(255, 255, 255, 0.1);
     border: 1px solid var(--line);
     border-radius: 999px;
     cursor: pointer;
@@ -549,9 +550,9 @@ input[type='range'] {
 }
 
 .chip:hover {
-    color: #ffffff;
-    background: var(--red);
-    border-color: var(--red);
+    color: var(--red-deep);
+    background: #ffffff;
+    border-color: #ffffff;
 }
 
 .inspector {
@@ -632,10 +633,10 @@ kbd {
     padding: 0;
     color: var(--ink);
     font-family: var(--font);
-    background: #ffffff;
+    background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 16px;
-    box-shadow: 0 24px 70px rgba(80, 0, 10, 0.4);
+    box-shadow: 0 24px 70px rgba(30, 0, 5, 0.6);
 }
 
 .audio-dialog.wide {
@@ -652,7 +653,7 @@ kbd {
 
 .dialog-head h2 {
     margin: 0;
-    color: var(--red-deep);
+    color: var(--ink);
     font-size: 1.25rem;
 }
 
@@ -700,7 +701,7 @@ kbd {
 
 .field-readout {
     float: right;
-    color: var(--red-deep);
+    color: var(--ink);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
@@ -743,7 +744,7 @@ kbd {
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--red), var(--red-deep));
+    background: linear-gradient(90deg, #ffffff, #ffc4cb);
     border-radius: 999px;
     transition: width 0.15s ease;
 }
@@ -778,10 +779,10 @@ kbd {
     justify-items: center;
     gap: 10px;
     padding: 40px 60px;
-    color: var(--red-deep);
+    color: var(--ink);
     font-size: 1.4rem;
-    background: #ffffff;
-    border: 3px dashed var(--red);
+    background: var(--panel);
+    border: 3px dashed #ffffff;
     border-radius: 22px;
 }
 

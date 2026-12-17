@@ -11,8 +11,8 @@
 }
 
 .dropzone.dragging {
-    background: #ffe9ec;
-    border-color: var(--red);
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #ffffff;
 }
 
 .dropzone .btn {
@@ -59,7 +59,7 @@
 .settings-grid input[type='range'] {
     width: 100%;
     margin: 0;
-    accent-color: var(--red);
+    accent-color: #ffffff;
 }
 
 .settings-grid select,
@@ -104,7 +104,7 @@
 .progress-bar {
     width: 0;
     height: 100%;
-    background: linear-gradient(90deg, var(--red), var(--red-deep));
+    background: linear-gradient(90deg, #ffffff, #ffc4cb);
     border-radius: 999px;
     transition: width 0.25s ease;
 }
